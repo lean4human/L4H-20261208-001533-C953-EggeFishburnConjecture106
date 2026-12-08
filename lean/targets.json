@@ -24,6 +24,30 @@
           "value": "该猜想为同时受 Fishburn 条件和三个经典模式限制的置换类给出一个精确计数公式。猜想 10.10 的计数比较也涉及这个类。"
         }
       },
+      "review": {
+        "boundary_cases": "The unique permutation at n = 1 has neither a forbidden Fishburn triple nor any length-four classical occurrence. The printed right side evaluates to 2. The author’s broad preceding statement about finite verification through n = 17 is inconsistent with this printed instance.",
+        "correspondence": {
+          "conclusion": "The cardinality of the triple-avoidance Fishburn class equals the printed polynomial expression in binomial form.",
+          "correspondence": "The two statement languages retain the same domain, conditions, order of pattern ranks and numerical formula. The Lean target shifts the position convention to zero-based indices, encodes subsequences by List.Sublist and uses cardinality of a finite set.",
+          "definitions": "Egge v1 §1 pp. 1 and 3 defines the Fishburn condition, classical subsequence containment and F_n for simultaneous avoidance.",
+          "hypotheses": "A positive integer length and one-line permutations of 1 through n satisfying the Fishburn restriction and the three classical exclusions.",
+          "reviewer": "site-review-u9jMFku3584roKgEcD9y2L_eMN61AxZcC7nloT8zRwE",
+          "scope": "The complete printed Conjecture 10.6 with the n = 1 boundary. The p. 37 Conjecture 10.10 concerns the same Fishburn class in comparisons with two classical classes for all n ≥ 0.",
+          "source_statement": "Eric S. Egge, arXiv:2208.01484v1 §10, p. 36, Conjecture 10.6, HTML #S10.Thmtheorem6. For every n ≥ 1, |F_n(2143,1423,3124)| = 2*choose(n+1,3)+n+1."
+        },
+        "dependencies": "The proposition imports Mathlib and defines the membership conditions locally. The corroborating enumeration is FishburnTenTenAEnumeration.a_enumeration at TrureTuring commit 5946c2135a8058501e3e5253290a7f766ae1443c.",
+        "domains": "Natural lengths restricted by 1 ≤ n, permutations as lists of natural numbers, and finite subsets of the reorderings of [1,…,n].",
+        "evidence": {
+          "audit_sha256": "b6370908236144070f0c80da1df0409b7f2bceb316d838c08c6669c90505749a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eaf7b7cfccee2d1cf060b59a01b5534a87c25722f65d40d9aab97abd2110add9"
+        },
+        "nonvacuity": "The n = 1 instance is included. More generally an increasing list 1 through n is a member because the Fishburn predecessor cannot occur later and all three forbidden patterns have descents.",
+        "preparer": "site-publication-8bf38dd7682d96ab895fe9686d69741e1a2f0a3d",
+        "reviewer": "site-review-u9jMFku3584roKgEcD9y2L_eMN61AxZcC7nloT8zRwE",
+        "source_sha256": "40add2dedc238324c7f6cf9daf936d733c31f42b2ea1c339122986ac93039f03",
+        "target_digest": "a7a9b1e11ef0f361ceb89af0d3b1e647ae2c80292d07a64ac65442268e8b72b2"
+      },
       "source": {
         "authors": [
           "Eric S. Egge"
@@ -34,7 +58,7 @@
         "revision": "8bf38dd7682d96ab895fe9686d69741e1a2f0a3d",
         "sha256": "40add2dedc238324c7f6cf9daf936d733c31f42b2ea1c339122986ac93039f03"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a7a9b1e11ef0f361ceb89af0d3b1e647ae2c80292d07a64ac65442268e8b72b2"
     }
   }
