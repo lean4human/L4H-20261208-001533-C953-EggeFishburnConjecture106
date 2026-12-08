@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is excluded and one is included.",
+      "clause": "positive-length",
+      "conclusion": "The cardinality equality is asserted for every eligible length.",
+      "definitions": "The positive integers are represented by natural numbers passing the lower bound.",
+      "dependencies": "The Lean natural-number order distinguishes the excluded value zero from the first included length one.",
+      "hypotheses": "1 ≤ n is the only outer hypothesis.",
+      "nonvacuity": "The natural number 1 satisfies the hypothesis.",
+      "quantifiers": "For every natural length n subject to 1 ≤ n.",
+      "scope_and_credit": "Egge v1 §10, Conjecture 10.6, p. 36.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the permutation test forces [1].",
+      "clause": "permutation-domain",
+      "conclusion": "The permutation test selects exactly the one-line permutations of 1 through n.",
+      "definitions": "List.range' 1 n is the list [1,…,n]. List.Perm preserves exactly the multiplicity of each value.",
+      "dependencies": "Lean List.range' and List.Perm determine the exact length and value multiplicities.",
+      "hypotheses": "The list is a permutation of that fixed list and satisfies the separate Fishburn and avoidance tests.",
+      "nonvacuity": "The increasing list of the given length passes the permutation test.",
+      "quantifiers": "Every list considered for the set must pass this membership condition.",
+      "scope_and_credit": "Egge v1 §1, pp. 1–3 uses one-line notation and constructs the permutations from 1 through n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No pattern can occur at length below four.",
+      "clause": "classical-occurrence",
+      "conclusion": "Existence of a selected subsequence is equivalent to classical containment. Sorting the values in an occurrence gives the rank function and also satisfies the membership conjunct.",
+      "definitions": "For each of the three patterns the maximum is 4 and ranks 1–4 each occur once. The strict rank inequalities realize increasing selected values, and the mapped pattern is a subsequence in its original position order.",
+      "dependencies": "List.foldr max 0, List.map and List.Sublist.",
+      "hypotheses": "The patterns used by the target are the three specified permutations of [1,2,3,4].",
+      "nonvacuity": "A word equal to a pattern contains it by the identity rank map.",
+      "quantifiers": "Occurrence existentially selects a function on ranks with adjacent rank inequalities and a sublist witness.",
+      "scope_and_credit": "Egge v1 §1, p. 3 gives the same-length and same-relative-order definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The restriction is automatic for length 1. The list [2,3,1] fails the restriction at length 3.",
+      "clause": "fishburn-condition",
+      "conclusion": "The quantified negation is the Fishburn restriction in the preprint after shifting the indices by one.",
+      "definitions": "The first two positions are adjacent and the forbidden first value is the last value plus one. The adjacent second value must be greater than the first.",
+      "dependencies": "List.getD at valid natural positions and arithmetic in ℕ.",
+      "hypotheses": "The bounds imply all three positions are in range, so the List.getD defaults never enter.",
+      "nonvacuity": "Every increasing permutation satisfies the restriction.",
+      "quantifiers": "For every pair of zero-based positions i,j with i+1 < j < word.length.",
+      "scope_and_credit": "Egge v1 §1, p. 1, equivalent to avoiding the bivincular pattern (231,{1},{1}).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the only member is [1]. At length 4 a forbidden pattern can occur.",
+      "clause": "joint-avoidance",
+      "conclusion": "The set is exactly F_n(2143,1423,3124) with all three exclusions imposed together.",
+      "definitions": "The three conditions are a permutation of the standard range, Fishburn membership, and absence of classical occurrence of each listed pattern.",
+      "dependencies": "The two local predicate definitions and List.Perm.",
+      "hypotheses": "The target supplies the patterns [[2,1,4,3],[1,4,2,3],[3,1,2,4]].",
+      "nonvacuity": "The increasing permutation is Fishburn and avoids the three patterns because each has a descent.",
+      "quantifiers": "For each permutation in the counted set and each pattern in the list.",
+      "scope_and_credit": "Egge v1 §1, p. 3 defines F_n. Conjecture 10.6 specifies the three patterns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the singleton class has cardinality 1 and 2*choose(2,3)+1+1 is 2. This gives a counterexample to the whole quantified assertion.",
+      "clause": "printed-cardinality-equation",
+      "conclusion": "The equality retains the printed n+1 in the coefficient and the additive n+1.",
+      "definitions": "Set.ncard on a subset of the finite set of reorderings gives ordinary cardinality. Nat.choose is the binomial coefficient with the lower argument 3.",
+      "dependencies": "Mathlib Set.ncard and Nat.choose. The original statement can be checked independently of the later upstream enumeration.",
+      "hypotheses": "The conclusion counts the exact Fishburn class defined above at length n.",
+      "nonvacuity": "The boundary instance is in scope and its left-hand set contains [1].",
+      "quantifiers": "The same equation must hold for every natural length n satisfying 1 ≤ n.",
+      "scope_and_credit": "Eric S. Egge proposed the formula in 2022. The cited fixed TrureTuring enumeration proves the count n+2*choose(n,3) at positive lengths.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eaf7b7cfccee2d1cf060b59a01b5534a87c25722f65d40d9aab97abd2110add9",
+  "repository": "lean4human/L4H-20261208-001533-C953-EggeFishburnConjecture106",
+  "reviewer_operation": "site-review-u9jMFku3584roKgEcD9y2L_eMN61AxZcC7nloT8zRwE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The versioned arXiv PDF pp. 1, 3 and 36 and the HTML anchor give the Fishburn restriction, the classical avoidance convention and the full printed equation. Each anchor below is a literal excerpt of the frozen repository README and the corresponding literal Lean text. The positive quantifier, the permutation and Fishburn conditions, all three classical exclusions, the finite cardinality and every term on the right appear in the frozen target. The production Chinese and English statements agree on those items. The n = 1 counterexample establishes that the printed assertion is false while confirming that its full scope is represented.",
+  "source_digest": "40add2dedc238324c7f6cf9daf936d733c31f42b2ea1c339122986ac93039f03",
+  "target_id": "proposition"
+}
